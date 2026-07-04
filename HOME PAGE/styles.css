@@ -1,0 +1,464 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Figtree, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #1b2748 0%,
+    #0b1220 45%,
+    #04070d 100%
+  );
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+.atlas {
+  position: fixed;
+  inset: 0;
+  background: url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg")
+    center/90% no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  pointer-events: none;
+}
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  background: rgba(5, 8, 19, 0.7);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  z-index: 100;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  min-width: 0;
+}
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  display: grid;
+  place-items: center;
+  color: #c9a84c;
+  flex-shrink: 0;
+  transition: box-shadow 0.3s ease;
+}
+.brand:hover .brand-mark {
+  box-shadow: 0 0 18px 2px rgba(201, 168, 76, 0.55);
+}
+.brand-copy h2 {
+  font-family: "Bodoni Moda", serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+.brand-copy p {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #c9a84c;
+  white-space: nowrap;
+}
+.routebank {
+  display: flex;
+  gap: 26px;
+}
+.routebank a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.routebank a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: #c9a84c;
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.8);
+  transition: width 0.25s ease;
+}
+.routebank a:hover {
+  color: #c9a84c;
+}
+.routebank a:hover::after {
+  width: 100%;
+}
+
+/* ---------- hamburger (mobile only) ---------- */
+.navtoggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 101;
+}
+.navtoggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #c9a84c;
+  box-shadow: 0 0 6px rgba(201, 168, 76, 0.7);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.navtoggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navtoggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.navtoggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobilenav {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  width: 100%;
+  background: rgba(5, 8, 19, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  z-index: 99;
+}
+.mobilenav.open {
+  max-height: 400px;
+}
+.mobilenav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(201, 168, 76, 0.12);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.mobilenav a:hover {
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.06);
+}
+
+/* ---------- hero ---------- */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.aura {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  max-width: 80vw;
+  max-height: 80vw;
+  border-radius: 50%;
+  background: #c9a84c;
+  filter: blur(220px);
+  opacity: 0.08;
+  animation: auraPulse 8s ease-in-out infinite;
+}
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.06;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.14;
+    transform: scale(1.12);
+  }
+}
+.podium {
+  max-width: 950px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: podiumRise 1s ease-out both;
+}
+@keyframes podiumRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.season {
+  letter-spacing: 6px;
+  color: #c9a84c;
+  margin-bottom: 18px;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  animation: fadeIn 1s ease-out both;
+}
+.headline {
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(2.2rem, 9vw, 7rem);
+  line-height: 1.05;
+  word-wrap: break-word;
+  position: relative;
+}
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 30px rgba(201, 168, 76, 0.3),
+      0 0 70px rgba(201, 168, 76, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 42px rgba(201, 168, 76, 0.55),
+      0 0 100px rgba(201, 168, 76, 0.3);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.motto {
+  margin-top: 20px;
+  font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0 8px;
+}
+.chapter {
+  margin-top: 14px;
+  color: #c9a84c;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  animation: fadeIn 1.2s ease-out both;
+}
+.actionrow {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeIn 1.4s ease-out both;
+}
+.cta {
+  padding: 14px 28px;
+  text-decoration: none;
+  border: 1px solid #c9a84c;
+  color: #c9a84c;
+  border-radius: 999px;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  white-space: nowrap;
+  position: relative;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+.cta:hover {
+  background: #c9a84c;
+  color: #050813;
+  box-shadow: 0 0 24px 4px rgba(201, 168, 76, 0.55);
+  transform: translateY(-2px);
+}
+.clockbox {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeIn 1.6s ease-out both;
+}
+.timecard {
+  min-width: 90px;
+  flex: 1 1 90px;
+  max-width: 110px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+.timecard:hover {
+  border-color: rgba(201, 168, 76, 0.5);
+  box-shadow: 0 0 26px rgba(201, 168, 76, 0.25);
+  transform: translateY(-3px);
+}
+.timecard h3 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: #c9a84c;
+  text-shadow: 0 0 16px rgba(201, 168, 76, 0.4);
+}
+.timecard span {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+.ribbon {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: center;
+  background: rgba(5, 8, 19, 0.85);
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+.logo {
+  width: 45px;
+}
+
+/* ============================================================
+   Responsive breakpoints
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .aura {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 800px) {
+  .routebank {
+    display: none;
+  }
+  .navtoggle {
+    display: flex;
+  }
+  .mobilenav {
+    display: flex;
+  }
+  .topbar {
+    padding: 0 20px;
+  }
+  .stage {
+    padding: 110px 20px 110px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 64px;
+  }
+  .mobilenav {
+    top: 64px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-copy h2 {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  .brand-copy p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+  .stage {
+    padding: 100px 16px 120px;
+  }
+  .motto {
+    letter-spacing: 2px;
+  }
+  .actionrow {
+    gap: 12px;
+  }
+  .cta {
+    padding: 12px 22px;
+    flex: 1 1 auto;
+  }
+  .clockbox {
+    gap: 10px;
+  }
+  .timecard {
+    min-width: 76px;
+    padding: 14px 10px;
+  }
+  .ribbon {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+  .logo {
+    width: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-copy p {
+    display: none;
+  }
+  .timecard {
+    min-width: 64px;
+    padding: 10px 6px;
+  }
+  .timecard h3 {
+    font-size: 1.2rem;
+  }
+  .timecard span {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+  .cta {
+    padding: 10px 16px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage {
+    min-height: auto;
+    padding: 90px 20px 90px;
+  }
+  .clockbox {
+    margin-top: 20px;
+  }
+  .actionrow {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

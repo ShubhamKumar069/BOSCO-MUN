@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOSCO MUN 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ABOUT US/about.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/homePage/logo.avif" />
+  </head>
+  <body>
+    <div class="atlas"></div>
+
+    <nav class="topbar">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <img src="/assets/homePage/logo.avif" alt="logo" class="logo" />
+        </div>
+        <div class="brand-copy">
+          <h2>BOSCO MUN</h2>
+          <p>2026</p>
+        </div>
+      </a>
+
+      <div class="routebank">
+        <a href="/HOME PAGE/index.html">HOME</a>
+        <a href="/ABOUT US/about.html">ABOUT</a>
+        <a href="#">COMMITTEES</a>
+        <a href="#">RESOURCES</a>
+        <a href="#">OUR TEAM</a>
+        <a href="#">REGISTER</a>
+      </div>
+
+      <button
+        class="navtoggle"
+        id="navtoggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="mobilenav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="mobilenav" id="mobilenav">
+      <a href="/HOME PAGE/index.html">HOME</a>
+      <a href="/ABOUT US/about.html">ABOUT</a>
+      <a href="#">COMMITTEES</a>
+      <a href="#">RESOURCES</a>
+      <a href="#">OUR TEAM</a>
+      <a href="#">REGISTER</a>
+    </div>
+
+    <section class="stage">
+      <div class="aura"></div>
+
+      <div class="podium">
+        <div class="season">BOSCO MUN 2026</div>
+        <h1 class="headline">ABOUT US</h1>
+
+        <div class="section-line"></div>
+
+        <p class="about-tag">WHO WE ARE</p>
+
+        <p class="about-text">
+          Bosco Model United Nations is a platform where ideas transcend borders
+          and diplomacy takes centre stage. We bring together passionate
+          delegates to engage with global affairs, develop critical thinking,
+          refine public speaking, and cultivate leadership through meaningful
+          debate. Every committee, every resolution, and every discussion is an
+          opportunity to inspire collaboration, responsibility, and the pursuit
+          of solutions for a rapidly changing world.
+        </p>
+
+        <div class="about-buttons">
+          <a href="committees.html" class="about-btn">Address Of Rev. Fr. Rector & Principal</a>
+          <a href="team.html" class="about-btn">Address Of The Teacher-In-Charge</a>
+          <a href="resources.html" class="about-btn">Address Of The Secretary General</a>
+          <a href="register.html" class="about-btn">Address Of The Deputy Secretary General</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon">Beyond Conflict : The Eleventh Edition.</div>
+
+    <script>
+      const navtoggle = document.getElementById("navtoggle");
+      const mobilenav = document.getElementById("mobilenav");
+
+      navtoggle.addEventListener("click", () => {
+        const isOpen = mobilenav.classList.toggle("open");
+        navtoggle.setAttribute("aria-expanded", isOpen);
+      });
+
+      mobilenav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobilenav.classList.remove("open");
+          navtoggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </body>
+</html>

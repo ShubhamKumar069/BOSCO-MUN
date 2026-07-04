@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOSCO MUN 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/HOME PAGE/styles.css">
+    <link rel="icon" type="image/x-icon" href="/assets/homePage/logo.avif">
+  </head>
+  <body>
+    <div class="atlas"></div>
+
+    <nav class="topbar">
+      <a href="#" class="brand">
+        <div class="brand-mark"><img src="/assets/homePage/logo.avif" alt="logo" class="logo"></div>
+        <div class="brand-copy">
+          <h2>BOSCO MUN</h2>
+          <p>2026</p>
+        </div>
+      </a>
+
+      <div class="routebank">
+        <a href="/HOME PAGE/index.html">HOME</a>
+        <a href="/ABOUT US/about.html">ABOUT</a>
+        <a href="#">COMMITTEES</a>
+        <a href="#">RESOURCES</a>
+        <a href="#">OUR TEAM</a>
+        <a href="#">REGISTER</a>
+      </div>
+
+      <button
+        class="navtoggle"
+        id="navtoggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="mobilenav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="mobilenav" id="mobilenav">
+      <a href="/HOME PAGE/index.html">HOME</a>
+      <a href="/ABOUT US/about.html">ABOUT</a>
+      <a href="#">COMMITTEES</a>
+      <a href="#">RESOURCES</a>
+      <a href="#">OUR TEAM</a>
+      <a href="#">REGISTER</a>
+    </div>
+
+    <section class="stage">
+      <div class="aura"></div>
+
+      <div class="podium">
+        <div class="season">BOSCO MUN 2026</div>
+        <h1 class="headline">DIPLOMACY<br />AMIDST DISPUTE</h1>
+        <div class="chapter">THE ELEVENTH CHAPTER</div>
+
+        <div class="actionrow">
+          <a href="#" class="cta">REGISTER NOW</a>
+          <a href="#" class="cta">EXPLORE COMMITTEES</a>
+        </div>
+
+        <div class="clockbox">
+          <div class="timecard">
+            <h3 id="days">0</h3>
+            <span>DAYS</span>
+          </div>
+          <div class="timecard">
+            <h3 id="hours">0</h3>
+            <span>HOURS</span>
+          </div>
+          <div class="timecard">
+            <h3 id="mins">0</h3>
+            <span>MINUTES</span>
+          </div>
+          <div class="timecard">
+            <h3 id="secs">0</h3>
+            <span>SECONDS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon">Beyond Conflict : The Eleventh Edition.</div>
+
+    <script>
+      const target = new Date("August 2, 2026 08:00:00").getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = target - now;
+
+        if (diff <= 0) return;
+
+        document.getElementById("days").textContent = Math.floor(
+          diff / (1000 * 60 * 60 * 24),
+        );
+        document.getElementById("hours").textContent = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        document.getElementById("mins").textContent = Math.floor(
+          (diff % (1000 * 60 * 60)) / (1000 * 60),
+        );
+        document.getElementById("secs").textContent = Math.floor(
+          (diff % (1000 * 60)) / 1000,
+        );
+      }
+
+      tick();
+      setInterval(tick, 1000);
+
+      const navtoggle = document.getElementById("navtoggle");
+      const mobilenav = document.getElementById("mobilenav");
+
+      navtoggle.addEventListener("click", () => {
+        const isOpen = mobilenav.classList.toggle("open");
+        navtoggle.setAttribute("aria-expanded", isOpen);
+      });
+
+      mobilenav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobilenav.classList.remove("open");
+          navtoggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </body>
+</html>
